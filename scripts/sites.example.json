@@ -1,0 +1,10 @@
+{
+  "run_id": "example-site-a11y",
+  "output_dir": "./a11y-audit-out",
+  "urls": [
+    "https://www.example.com/",
+    "https://www.example.com/en",
+    "https://www.example.com/contact",
+    "https://www.example.com/services"
+  ]
+}

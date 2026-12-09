@@ -4,7 +4,7 @@
 |-------|-------|
 | Date | {{DATE}} |
 | Pages scanned | {{PAGE_COUNT}} |
-| Method | WAVE-style rule engine + axe-core (WCAG 2.2 A/AA), all segments incl. hidden content |
+| Method | WAVE-style rule engine + axe-core 4.14.x (WCAG 2.2 A/AA), all segments incl. hidden content |
 | Viewports | {{VIEWPORTS}} |
 
 ## Executive summary
@@ -63,4 +63,4 @@ Re-run the audit after fixes; target: 0 errors, 0 confirmed contrast failures, a
 
 ## Disclaimer
 
-Automated scanning detects roughly a third of WCAG requirements. This report does not certify compliance; manual assistive-technology testing is required for WCAG 2.2 AA / Section 508 conformance claims.
+Automated scanning detects roughly a third of WCAG requirements. This report does not certify compliance; manual assistive-technology testing is required for conformance claims. **Name the applicable standard explicitly** (e.g. WCAG 2.2 AA for general EU/private-sector work targeting EN 301 549 V4.1.1; WCAG 2.1 AA for US ADA Title II state/local government through 2027–2028; Section 508 / WCAG 2.0 AA for US federal ICT). European Accessibility Act obligations apply from 28 June 2025 for in-scope products and services in the EU.

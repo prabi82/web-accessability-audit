@@ -10,7 +10,7 @@ Scans every page segment (header, nav, main, carousels, modals, forms, footer �
 - **Alerts / warnings** — suspicious alt, missing fieldset, skipped headings, redundant links, PDF links, accesskey, and more
 - **Styles ON + Styles OFF** — mirrors WAVE’s “disable styles to view elements” pass
 - **Segment grouping** — maps findings to header/footer/carousel/etc. for template fixes
-- **axe-core cross-check** — WCAG 2.2 A/AA violations alongside the WAVE-style scanner
+- **axe-core cross-check** — axe-core 4.14.x WCAG 2.2 A/AA violations alongside the WAVE-style scanner
 
 ## Install as a Cursor skill
 
@@ -62,6 +62,7 @@ scripts/a11y_audit.py    Scanner CLI
 scripts/requirements.txt
 scripts/sites.example.json
 references/wave-rules-catalog.md
+references/audit-landscape.md   Standards, policy deadlines, tool versions (dated)
 ```
 
 ## Notes

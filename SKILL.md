@@ -161,6 +161,12 @@ fix the template once instead of per-page.
 
 ## Matching against a user's WAVE report
 
+Production WAVE (extension and wave.webaim.org) is on **3.3.x** (3.3.4.0 as of late 2026).
+Since 3.3.0 it supports **retest without a full page reload**; since **3.3.4** it
+evaluates **Shadow DOM** more completely than this Playwright scanner (light DOM only).
+WAVE’s sidebar **AIM Score** (0–10) is WebAIM’s automated formula tied to the Million
+dataset—not the `aim_estimate` in our reports (density heuristic only).
+
 WAVE numbers rarely match other tools 1:1. When reconciling:
 
 | Mismatch | Cause |
@@ -184,8 +190,12 @@ Written to `{output}/A11Y-AUDIT-{run_id}/`:
 | `results.json` | Full machine-readable results incl. features/structure/ARIA counts and axe raw |
 
 The report's **AIM estimate** is a weighted issue-density heuristic
-(10 = clean) — clearly labeled as an estimate, NOT WebAIM's proprietary score.
-Use it only for before/after comparison on the same site.
+(10 = clean) — clearly labeled as an estimate, NOT WebAIM's proprietary AIM Score.
+Use it only for before/after comparison on the same site. For population context,
+the **WebAIM Million 2026** study (Feb 2026) found **56.1** mean WAVE errors per
+home page (up from 51 in 2025); 96% of top-six failure types are contrast, alt,
+labels, empty links/buttons, and document language—see
+[references/audit-landscape.md](references/audit-landscape.md).
 
 ## Interpreting results → fixes
 
@@ -214,6 +224,11 @@ Common findings and the standard remediation (details per rule in
 
 ## Limits (state these in every report)
 
+- **Conformance claims:** WCAG **2.2** is this skill’s technical baseline. **ADA Title II**
+  (US state/local government) currently requires **WCAG 2.1** AA through **April 2027/2028**
+  (population-dependent; deadlines extended April 2026). Meeting 2.2 AA implies 2.1 AA, but
+  government deliverables should name the cited WCAG version. **WCAG 3** and **ARIA 1.3** are
+  drafts—not audit targets yet. See [references/audit-landscape.md](references/audit-landscape.md).
 - Automated scan ≈ 30–40% of WCAG; keyboard flows, focus order, screen-reader
   semantics, captions, and cognitive load need manual testing.
 - Confirmed contrast matches WAVE’s solid-fallback model; actual readability
@@ -227,4 +242,5 @@ Common findings and the standard remediation (details per rule in
 ## Additional resources
 
 - Full WAVE rule catalog (What/Why/Fix/WCAG per rule): [references/wave-rules-catalog.md](references/wave-rules-catalog.md)
+- Standards, EU/US policy deadlines, tool versions, Million benchmarks: [references/audit-landscape.md](references/audit-landscape.md)
 - Report skeleton for client deliverables: [REPORT-TEMPLATE.md](REPORT-TEMPLATE.md)

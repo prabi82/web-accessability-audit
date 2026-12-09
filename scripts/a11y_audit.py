@@ -35,7 +35,7 @@ except ImportError:
     print("pip install playwright && playwright install chromium", file=sys.stderr)
     sys.exit(1)
 
-AXE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.3/axe.min.js"
+AXE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.14.1/axe.min.js"
 
 # Weights for AIM-like score estimate (heuristic, documented).
 # Confirmed contrast = WAVE "Very low contrast" (solid CSS fallback failed).
@@ -720,7 +720,7 @@ def write_report(out_dir: Path, run_id: str, results: list[dict]) -> Path:
         "",
         f"**Date:** {now}  ",
         f"**Pages scanned:** {len(results)}  ",
-        "**Method:** WAVE-style rule engine + axe-core 4.10 (WCAG 2.2 A/AA), segment-grouped",
+        "**Method:** WAVE-style rule engine + axe-core 4.14 (WCAG 2.2 A/AA), segment-grouped",
         "",
         "> AIM estimate is a heuristic density score (10 = clean), not WebAIM's official metric.",
         "",

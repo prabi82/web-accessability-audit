@@ -16,9 +16,19 @@ Quick reference for interpreting WAVE-style scan results against current standar
 
 | Topic | Detail | Source |
 | --- | --- | --- |
-| **European Accessibility Act (EAA)** | Applies from **28 June 2025** to listed products and services (including e-commerce and consumer banking) traded in the EU. Member states enforce through national authorities; year-one activity is inspections, reporting, and court orders—not yet widespread published fines. | [Directive (EU) 2019/882](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882) |
-| **EN 301 549 V4.1.1** | Published **September 2026**; web baseline shifts from WCAG 2.1 to **WCAG 2.2** in clauses 9–11. **Not** yet cited in the EU Official Journal for EAA presumption of conformity as of November 2026—V3.2.1 (WCAG 2.1) remains the cited harmonised standard for the Web Accessibility Directive. | [ETSI EN 301 549 V4.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/), [NDA summary](https://nda.ie/news/en301549-published) |
+| **European Accessibility Act (EAA)** | Applies from **28 June 2025** to listed products and services (including e-commerce and consumer banking) traded in the EU. Member states enforce through national authorities. Published sanctions remain rare, but **2026** brought regulator fines in Czechia for missing **accessibility information** (not automated WCAG failures) and high-profile court orders in France—see **EAA enforcement (late 2026)** below. Technical scans still do not satisfy information-statement or notification duties. | [Directive (EU) 2019/882](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882) |
+| **EN 301 549 V4.1.1** | Published **September 2026**; web baseline shifts from WCAG 2.1 to **WCAG 2.2** in clauses 9–11. **Not** cited in the EU Official Journal as of **14 December 2026**—presumption of conformity still follows **V3.2.1** (WCAG 2.1) under the Web Accessibility Directive ([Decision (EU) 2021/1339](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021D1339)). [AccessibleEU](https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en) notes V4.1.1 is not yet the legal reference for EAA/WAD claims. OJEU citation has been expected around **16 December 2026** ([NDA](https://nda.ie/news/en301549-published)); industry tracking also lists a possible slip to **22 January 2027** ([Deque](https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/))—treat any date as provisional until EUR-Lex publishes a new implementing decision. | [ETSI EN 301 549 V4.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/), [ETSI work item delivery to EC 2026-10-30](https://portal.etsi.org/webapp/workProgram/Report_WorkItem.asp?wki_id=64282) |
 | **Practical audit stance** | For EU private-sector EAA work: target **WCAG 2.2 AA** (this skill) and document gaps against the undertaking’s accessibility statement; watch for OJEU citation of V4.1.1 for presumption of conformity. | — |
+
+### EAA enforcement (late 2026)
+
+Use for client context—not pass/fail on a single automated scan:
+
+| Jurisdiction | What happened | Relevance to audits |
+| --- | --- | --- |
+| **Czechia** | ČOI publishes every administrative fine; multiple **2026** decisions cite **Act 424/2023 § 14(1)** for missing **accessibility information** in terms or equivalent documents ([ČOI guidance](https://coi.gov.cz/pro-podnikatele/pristupnost-vyrobku-a-sluzeb-pro-podnikatele/)). Amounts in open data are modest (e.g. CZK 1,000–25,000 per decision). | Pair technical findings with whether required **information/statement** text exists and is reachable—not only Errors/Contrast counts. |
+| **France** | Caen interim order (**4 June 2026**) requires a large retailer to make site and app accessible within six months, with **€500/day** after that deadline and **€10,000** provisional damages ([court decision PDF via Peculiar register](https://peculiar.systems/eaa-sanctions)). Six-month window ends **early December 2026**. | Shows courts can order full remediation timelines beyond regulator letters; partial RGAA scores did not satisfy the judge in that case. |
+| **Netherlands (financial sector)** | AFM reviewed **25** firms’ statements, notifications, and websites (**10 December 2026**); **accessibility problems in all 25** ([AFM news + linked report](https://www.afm.nl/en/sector/actueel/2026/dec/sb-eaa-rapport)). | Sector supervisors are testing real services, not statements alone; expect remediation follow-up. |
 
 ## United States — state and local government (ADA Title II)
 
@@ -34,13 +44,14 @@ Dates were extended one year by a Department of Justice interim final rule effec
 | Tool | Version (Dec 2026) | Relevance to this skill |
 | --- | --- | --- |
 | **WAVE** (extension / wave.webaim.org) | **3.3.4.0** (Nov 2026) | Errors align with WCAG 2.2 failures. **Shadow DOM** support improved in 3.3.4; dynamic **retest without full reload** since 3.3.0. **AIM Score** in the extension is WebAIM’s automated formula tied to the Million dataset—not the heuristic `aim_estimate` in our reports. | [Chrome Web Store listing](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh) |
-| **axe-core** (CDN in `a11y_audit.py`) | **4.14.1** (Nov 2026) | Cross-check pass; **4.14.0** enabled `label-content-name-mismatch` by default (WCAG 2.5.3) and added EN 301 549 v4 tags on rules such as `target-size`. | [axe-core releases](https://github.com/dequelabs/axe-core/releases) |
+| **axe-core** (CDN in `a11y_audit.py`) | **4.14.1** (Nov 2026) | Cross-check pass; **4.14.0** enabled `label-content-name-mismatch` by default (WCAG 2.5.3) and added EN 301 549 v4 tags on rules such as `target-size`. **4.14.1** mostly reduces false positives; it can also add `meta-viewport-scale` violations for invalid `user-scalable` / `maximum-scale`, and change **color-contrast** / **target-size** counts after improved stacking for `position: fixed` and `absolute` elements. | [axe-core 4.14.1 release](https://github.com/dequelabs/axe-core/releases/tag/v4.14.1) |
 
 ### Reconciliation gaps vs live WAVE
 
 - **Shadow DOM**: WAVE 3.3.4+ evaluates shadow trees; `a11y_audit.py` scans the light DOM only unless authors expose equivalent nodes—expect fewer findings here than WAVE on Web Components-heavy UIs.
 - **AIM Score**: Compare category counts (Errors, Contrast, Alerts), not WAVE’s 0–10 AIM, to this skill’s `aim_estimate`.
 - **ARIA headings / `prefers-reduced-motion`**: WAVE 3.3.0.3+ refined these; our scanner uses structural `h1`–`h6` and does not emulate reduced-motion preferences.
+- **axe-only rules**: WAVE does not emit axe’s `meta-viewport-scale`; when reconciling, treat those axe violations as extra mobile-zoom policy signal, not a WAVE category mismatch.
 
 ## WebAIM Million 2026 (February 2026) — population benchmarks
 
@@ -60,4 +71,4 @@ Source: [WebAIM Million 2026](https://webaim.org/projects/million/).
 
 ---
 
-*Last reviewed: 2026-12-09. Update when axe-core, WAVE, EN 301 549 citation, or Title II dates change.*
+*Last reviewed: 2026-12-14. Update when axe-core, WAVE, EN 301 549 citation, EAA enforcement, or Title II dates change.*

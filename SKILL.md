@@ -228,7 +228,9 @@ Common findings and the standard remediation (details per rule in
   (US state/local government) currently requires **WCAG 2.1** AA through **April 2027/2028**
   (population-dependent; deadlines extended April 2026). Meeting 2.2 AA implies 2.1 AA, but
   government deliverables should name the cited WCAG version. **WCAG 3** and **ARIA 1.3** are
-  drafts—not audit targets yet. See [references/audit-landscape.md](references/audit-landscape.md).
+  drafts—not audit targets yet. For **EU EAA** work, regulators and courts have also acted on
+  missing **accessibility statements/information** in 2026—automated page scans do not replace
+  those obligations. See [references/audit-landscape.md](references/audit-landscape.md).
 - Automated scan ≈ 30–40% of WCAG; keyboard flows, focus order, screen-reader
   semantics, captions, and cognitive load need manual testing.
 - Confirmed contrast matches WAVE’s solid-fallback model; actual readability
